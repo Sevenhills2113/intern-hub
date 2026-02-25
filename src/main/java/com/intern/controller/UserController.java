@@ -1,6 +1,6 @@
 package com.intern.controller;
 
-import com.intern.entity.User;
+import com.intern.dto.UserResponseDTO;
 import com.intern.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +15,7 @@ public class UserController {
     private UserService userService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> getUserProfile(@PathVariable Long id) {
+    public ResponseEntity<UserResponseDTO> getUserProfile(@PathVariable Long id) {
         return ResponseEntity.ok(userService.getUserById(id));
     }
 }
